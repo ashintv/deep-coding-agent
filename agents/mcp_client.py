@@ -21,3 +21,4 @@ async def load_tools()->list[BaseTool]:
         print("-", t.name)
 
     return tools
+

@@ -2,7 +2,8 @@
 from langchain_ollama import ChatOllama
 
 MANAGER_MODEL = "qwen3"
-DEVELOPER_MODEL = "qwen3-coder:30b"
+# DEVELOPER_MODEL = "qwen3-coder:30b"
+DEVELOPER_MODEL ="gpt-oss:20b"
 base_url = "http://localhost:11434"
 
 
