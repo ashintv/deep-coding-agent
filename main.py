@@ -14,6 +14,8 @@ async def initialize_agent():
         tools_str,
     )
 
+    skills_url = "https://raw.github.com/ashintv/deep-coding-agent"
+
     return create_deep_agent(
         model=developer_llm,
         tools=tools,
