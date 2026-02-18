@@ -1,24 +1,17 @@
 from langchain_mcp_adapters.client import MultiServerMCPClient
-from langchain_core.tools import BaseTool
-import asyncio, os
+import os
 
-workspace = os.getcwd()+"/workspace"
 
+workspace = os.getcwd() + "/workspace/react-app"  # 🔑 Set this to your project path
 client = MultiServerMCPClient(
     {
         "filesystem": {
             "command": "mcp-server-filesystem",
-            "args": [workspace],      # positional path
-            "transport": "stdio",     # 🔑 REQUIRED
+            "args": [workspace],  # positional path
+            "transport": "stdio",  # 🔑 REQUIRED
         }
     }
 )
 
-async def load_tools()->list[BaseTool]:
-    tools = await client.get_tools()
-    print("Loaded MCP tools:")
-    for t in tools:
-        print("-", t.name)
 
-    return tools
 
